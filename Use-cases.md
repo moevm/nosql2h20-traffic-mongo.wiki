@@ -68,3 +68,72 @@
 
 ## Интерфейс взаимодействия с картой:
 ![Интерфейс взаимодействия с картой](https://github.com/moevm/nosql2h20-traffic-mongo/blob/master/docs/media/path_use_case.png?raw=true)
+
+
+## Запросы
+
+1. Поиск всех узлов, с координатами в определенном квадрате со стороной FIND_RANGE, которые являются частью како-го то пути
+```
+dbnodes.find({
+        'lon': {
+            '$gt': y - FIND_RANGE,
+            '$lt': y + FIND_RANGE
+        },
+        'lat': {
+            '$gt': x - FIND_RANGE,
+            '$lt': x + FIND_RANGE
+        },
+        'in_ways': {
+            '$ne': []
+        }
+    })
+ ```
+
+2. Поиск пути по id
+
+```
+db.ways.find_one({'_id': way_id}) 
+```
+
+3. Поиск узла по id
+
+```
+db.nodes.find_one({'_id': node_id})
+```
+
+4. Поиск всех объектов - relations, в которые включен конкретный объект
+
+```
+db.relations.find({'members.ref': {'$all': [id]}})
+```
+
+5. Поиск всех путей, которые проходят через данный узел
+
+```
+db.ways.find({'nodes': {'$all': [id]}}) 
+```
+
+6. Изменить список путей, частью которых является данный узел
+
+```
+dbnodes.update_one(
+            {'_id': node_id},
+            {'$set':
+                 {'in_ways': n_ways}
+             }) 
+```
+
+7. Сохранение узлов, путей, отношений в коллекции
+
+```
+self.db.nodes.save({'_id': self.curr_node.id,
+                      'lon': self.curr_node.lon,
+                      'lat': self.curr_node.lat,
+                      'visible': self.curr_node.visible,
+                      'in_ways': [], 'in_relations': []})
+
+self.db.ways.save({'_id': self.curr_way.id, 'visible': self.curr_way.visible,
+                     'nodes': self.curr_way.nodes, 'tags': self.curr_way.tags})
+
+self.db.relations.save({'_id': self.curr_relation.id, 'members': []})
+```

@@ -201,3 +201,7 @@ VALUES (id, nodes, 0, tags)
 INSERT INTO nodes
 VALUES (id, members, tags)
 ```
+
+## SQL Graphic
+
+![](https://github.com/moevm/nosql2h20-traffic-mongo/blob/master/docs/media/bd_model2.png)

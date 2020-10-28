@@ -51,20 +51,13 @@ Type|Size
 Objectid |12 bytes
 Numbers| 8 bytes
 
-Размер одного Node = 12 + 2*8
+Размер одного Node = 12 + 2*8 
 
-Размер одного Way =  12 + 8 + length_nodes_in_way * 12
+Размер одного Way =  12 + 8 + length_nodes_in_way * 12 + length_tags_in_way * legnth_string_of_tag
+ 
+Размер одного Relation = 12 + 8 * length_nodes_and_ways_in_relation + length_tags_in_relation * legnth_string_of_tag
 
-Размер одного Realtion = 12 + length_nodes_and_ways_in_relation 
-
-
-Средний размер поля `image` составляет 100 байт. Средний размер других полей,на который можно было бы с уверенностью опираться, определить невозможно, так как разные люди будут выбирать разные размеры паролей, описаний профиля и длины комментария или поста, а наши данные синтетические и малочисленны. Тогда:
-
-Размер одного пользователя = 113 + 1 * login_length + 1 * password_length + 1 * profileDescription_length
-
-Размер одного поста = 132 + 1 * text_length
-
-Размер одного комментария = 69 + 1 * text_length
+Так как количество тегов сильно разнится от объекта к объекту, то нельзя посчитать среднее для него. Также можно сказать и про количество id, которые хранятся в объектах. Поэтому выше описана конечная версия оценки размера бд
 
 
 Объем нашей БД не может быть статичным, но можно посчитать, от чего он будет зависеть. 
@@ -72,7 +65,7 @@ Numbers| 8 bytes
 На основе этого общий объем БД составляет:
 
 
-N * (113 + 1 * login_length + 1 * password_length + 1 * profileDescription_length) + M * (132 + 1 + text_length) + L * (69 + 1 * text_length), N, M, L >= 0.
+N * (12 + 2*8) + M * (12 + 8 + length_nodes_in_way * 12 + length_tags_in_way * legnth_string_of_tag) + L * (12 + 8 * length_nodes_and_ways_in_relation + length_tags_in_relation * legnth_string_of_tag), N, M, L >= 0.
 
 N - кол-во Node.
 

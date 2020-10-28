@@ -27,6 +27,7 @@
 | `_id`     | `ObjectID` | `id` точки   |
 | `lon`      | `Numbers`   | Долгота точки             |
 | `lat`         | `Numbers`    | Ширина точки |
+| `in_ways`         | `Array`    | Пути в которых есть это нода |
 
 ### Way
 
@@ -51,7 +52,7 @@ Type|Size
 Objectid |12 bytes
 Numbers| 8 bytes
 
-Размер одного Node = 12 + 2*8 
+Размер одного Node = 12 + 2*8 + ways_with_nodes * 8
 
 Размер одного Way =  12 + 8 + length_nodes_in_way * 12 + length_tags_in_way * legnth_string_of_tag
  
@@ -65,7 +66,7 @@ Numbers| 8 bytes
 На основе этого общий объем БД составляет:
 
 
-N * (12 + 2*8) + M * (12 + 8 + length_nodes_in_way * 12 + length_tags_in_way * legnth_string_of_tag) + L * (12 + 8 * length_nodes_and_ways_in_relation + length_tags_in_relation * legnth_string_of_tag), N, M, L >= 0.
+N * (12 + 2*8 + ways_with_nodes * 8) + M * (12 + 8 + length_nodes_in_way * 12 + length_tags_in_way * legnth_string_of_tag) + L * (12 + 8 * length_nodes_and_ways_in_relation + length_tags_in_relation * legnth_string_of_tag), N, M, L >= 0.
 
 N - кол-во Node.
 
@@ -75,6 +76,7 @@ L - кол-во Relation.
 
 
 ## Избыточность модели
+
 Отсутствует избыточность данных. Это означает, что существующие данные в базе данных не могут быть образованы путем объединения или комбинирования прочих данных той же базы данных
 
 1. Направление роста модели при увеличении количества объектов каждой сущности. От добавления элемента одной сущности не добавляются автоматически элементы других сущностей, а именно:
@@ -86,7 +88,7 @@ L - кол-во Relation.
 
 ## Запросы
 
-1. Поиск всех узлов, с координатами в определенном квадрате со стороной FIND_RANGE, которые являются частью како-го то пути
+1. Поиск всех узлов, с координатами в определенном квадрате со стороной FIND_RANGE, которые являются частью какого-то пути
 ```
 dbnodes.find({
         'lon': {

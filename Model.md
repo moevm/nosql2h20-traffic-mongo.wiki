@@ -182,7 +182,7 @@ self.db.nodes.save({'_id': id,
 
 self.db.ways.save({'_id': id, 'nodes': nodes, 'tags': tags})
 
-self.db.relations.save({'_id': id, 'members': []})
+self.db.relations.save({'_id': id, 'members': members})
 ```
 
 SQL:
@@ -196,5 +196,5 @@ VALUES (id, nodes, tags)
 
 
 INSERT INTO nodes
-VALUES (id, [])
+VALUES (id, members)
 ```

@@ -89,10 +89,23 @@ dbnodes.find({
     })
  ```
 
+SQL:
+```
+SELECT * FROM nodes
+WHERE (nodes.lon > y - FIND_RANGE) AND (nodes.lon < y + FIND_RANGE)
+AND (nodes.lat > x - FIND_RANGE) AND (nodes.lat < x + FIND_RANGE) AND (EXISTS(nodes_in_ways))
+```
+
 2. Поиск пути по id
 
 ```
 db.ways.find_one({'_id': way_id}) 
+```
+
+SQL:
+```
+SELECT * FROM ways
+WHERE ways._id = way_id
 ```
 
 3. Поиск узла по id
@@ -101,16 +114,34 @@ db.ways.find_one({'_id': way_id})
 db.nodes.find_one({'_id': node_id})
 ```
 
+SQL:
+```
+SELECT * FROM nodes
+WHERE nodes._id = node_id
+```
+
 4. Поиск всех объектов - relations, в которые включен конкретный объект
 
 ```
 db.relations.find({'members.ref': {'$all': [id]}})
 ```
 
+SQL:
+```
+SELECT * FROM relations
+INNER JOIN members WHERE id in members.ref
+```
+
 5. Поиск всех путей, которые проходят через данный узел
 
 ```
 db.ways.find({'nodes': {'$all': [id]}}) 
+```
+
+SQL:
+```
+SELECT * FROM ways
+WHERE id in ways.nodes
 ```
 
 6. Изменить список путей, частью которых является данный узел
@@ -123,17 +154,36 @@ dbnodes.update_one(
              }) 
 ```
 
+SQL:
+```
+UPDATE nodes
+SET in_ways = n_ways
+WHERE _id = node_id
+```
+
 7. Сохранение узлов, путей, отношений в коллекции
 
 ```
-self.db.nodes.save({'_id': self.curr_node.id,
-                      'lon': self.curr_node.lon,
-                      'lat': self.curr_node.lat,
-                      'visible': self.curr_node.visible,
-                      'in_ways': [], 'in_relations': []})
+self.db.nodes.save({'_id': id,
+                      'lon': lon,
+                      'lat': lat,
+                      'in_ways': []})
 
-self.db.ways.save({'_id': self.curr_way.id, 'visible': self.curr_way.visible,
-                     'nodes': self.curr_way.nodes, 'tags': self.curr_way.tags})
+self.db.ways.save({'_id': id, 'nodes': nodes, 'tags': tags})
 
-self.db.relations.save({'_id': self.curr_relation.id, 'members': []})
+self.db.relations.save({'_id': id, 'members': []})
+```
+
+SQL:
+```
+INSERT INTO nodes
+VALUES (id, lon, lat, [])
+
+
+INSERT INTO ways
+VALUES (id, nodes, tags)
+
+
+INSERT INTO nodes
+VALUES (id, [])
 ```

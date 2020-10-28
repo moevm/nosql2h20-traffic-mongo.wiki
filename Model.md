@@ -182,7 +182,7 @@ self.db.nodes.save({'_id': id,
 
 self.db.ways.save({'_id': id, 'nodes': nodes,'avg_speed': 0, 'tags': tags})
 
-self.db.relations.save({'_id': id, 'members': members. 'tags': tags})
+self.db.relations.save({'_id': id, 'members': members 'tags': tags})
 ```
 
 SQL:

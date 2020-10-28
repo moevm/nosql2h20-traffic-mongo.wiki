@@ -180,9 +180,9 @@ self.db.nodes.save({'_id': id,
                       'lat': lat,
                       'in_ways': []})
 
-self.db.ways.save({'_id': id, 'nodes': nodes, 'tags': tags})
+self.db.ways.save({'_id': id, 'nodes': nodes,'avg_speed': 0, 'tags': tags})
 
-self.db.relations.save({'_id': id, 'members': members})
+self.db.relations.save({'_id': id, 'members': members. 'tags': tags})
 ```
 
 SQL:
@@ -192,9 +192,9 @@ VALUES (id, lon, lat, [])
 
 
 INSERT INTO ways
-VALUES (id, nodes, tags)
+VALUES (id, nodes, 0, tags)
 
 
 INSERT INTO nodes
-VALUES (id, members)
+VALUES (id, members, tags)
 ```

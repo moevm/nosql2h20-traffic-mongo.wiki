@@ -70,10 +70,11 @@ N * (12 + 2*8 + ways_with_nodes * 8) + M * (12 + 8 + length_nodes_in_way * 12 + 
 
 N - кол-во Node.
 
-M - кол-во Way.
+M - кол-во Way. (M ~ N/3)
 
-L - кол-во Relation.
+L - кол-во Relation. (L ~ N/4)
 
+Total = N * (12B + 2*8B + ways_with_nodes(~4) * 8B) + N/3 * (12B + 8B + length_nodes_in_way(~2) * 12B + length_tags_in_way(~5) * legnth_string_of_tag(~10)B) + N/4 * (12B + 8B * length_nodes_and_ways_in_relation (~4) + length_tags_in_relation (~5) * legnth_string_of_tag(~10)B) = N * 60B + N/3 * 64B + N/4 * 94B = N * 95B
 
 ## Избыточность модели
 

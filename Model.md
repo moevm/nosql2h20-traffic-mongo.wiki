@@ -51,6 +51,7 @@ Type|Size
 ---|---
 Objectid |12 bytes
 Numbers| 8 bytes
+String| 4 bytes
 
 Размер одного Node = 12 + 2*8 + ways_with_nodes * 8
 
@@ -72,13 +73,13 @@ N - кол-во Node.
 
 M - кол-во Way. (M ~ N/3)
 
-L - кол-во Relation. (L ~ N/4)
+L - кол-во Relation. (L ~ N/100)
 
-Total = N * (12B + 2*8B + ways_with_nodes(~4) * 8B) + N/3 * (12B + 8B + length_nodes_in_way(~2) * 12B + length_tags_in_way(~5) * legnth_string_of_tag(~10)B) + N/4 * (12B + 8B * length_nodes_and_ways_in_relation (~4) + length_tags_in_relation (~5) * legnth_string_of_tag(~10)B) = N * 60B + N/3 * 64B + N/4 * 94B = N * 95B
+Total = N * (12B + 2*8B + ways_with_nodes(~4) * 8B  + 4B * 10) + N/3 * (12B + 8B + length_nodes_in_way(~2) * 12B + length_tags_in_way(~5) * legnth_string_of_tag(~10) * 4B) + N/100 * (12B + 8B * length_nodes_and_ways_in_relation (~4) + length_tags_in_relation (~5) * legnth_string_of_tag(~10) * 4B) = N * 100B + N/3 * 244B + N/100 * 244B = `N * 183B`
 
 ## Избыточность модели
 
-Избыточность данных в in_ways в Node. Это сделано для ускорения поиска путей, в которых лежит данная точка. То есть избыточная часть составляет - N * (ways_with_nodes * 8).
+Избыточность данных в in_ways в Node. Это сделано для ускорения поиска путей, в которых лежит данная точка. То есть избыточная часть составляет - N * (4 * 8)B = 32B * N.
 
 
 
